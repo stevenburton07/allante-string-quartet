@@ -18,10 +18,6 @@ export default function NewsletterAdminPage() {
   const [filter, setFilter] = useState<'all' | 'active' | 'unsubscribed'>('all');
   const [message, setMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
 
-  useEffect(() => {
-    fetchSubscribers();
-  }, []);
-
   const fetchSubscribers = async () => {
     try {
       const response = await fetch('/api/admin/newsletter');
@@ -40,6 +36,10 @@ export default function NewsletterAdminPage() {
       setIsLoading(false);
     }
   };
+
+  useEffect(() => {
+    fetchSubscribers();
+  }, []);
 
   const handleDelete = async (id: string) => {
     if (!confirm('Are you sure you want to delete this subscriber?')) return;

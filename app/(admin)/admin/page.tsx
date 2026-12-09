@@ -39,12 +39,17 @@ const welcomeMessages = [
   "Four real, let's do this 🤘",
 ];
 
+// A new message on every visit is the point: this is a dynamic Server
+// Component rendered per request, so randomness here is intended.
+function pickWelcomeMessage(): string {
+  return welcomeMessages[Math.floor(Math.random() * welcomeMessages.length)];
+}
+
 export default async function AdminDashboard() {
   await requireAdmin();
   const supabase = await createClient();
 
-  // Pick a random welcome message
-  const randomMessage = welcomeMessages[Math.floor(Math.random() * welcomeMessages.length)];
+  const randomMessage = pickWelcomeMessage();
 
   // Get concert stats
   const { count: totalConcerts } = await supabase
