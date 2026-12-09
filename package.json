@@ -8,7 +8,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "build:cloudflare": "npx @opennextjs/cloudflare build",
+    "build:cloudflare": "npx @opennextjs/cloudflare build --dangerouslyUseUnsupportedNextVersion",
     "preview": "npx wrangler dev",
     "deploy": "npm run build:cloudflare && npx wrangler deploy",
     "start": "next start",
