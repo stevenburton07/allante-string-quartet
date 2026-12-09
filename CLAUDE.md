@@ -19,7 +19,7 @@ Node 24 (`engines: node >=22`). CI and deploy pin the same version.
 
 ## Tech Stack
 
-- **Next.js 15** with App Router, React 19, TypeScript
+- **Next.js 16** with App Router, React 19, TypeScript
 - **Tailwind CSS** with custom brand colors defined in `tailwind.config.ts`: `primary` (#002E5C), `secondary` (#D14377), `light-gray`, `light-blue`
 - **Supabase** — Postgres database, auth, and storage (bucket: `event-images`)
 - **Stripe** — ticket checkout and donations (amounts in cents everywhere)
@@ -107,7 +107,8 @@ Consequences:
 
 ### Lint, CI, and deploy
 - `eslint.config.mjs` is flat config. `react/no-unescaped-entities` is off on purpose (raw apostrophes render fine; enforcing it would mean rewriting live email copy). A leading `_` marks a deliberately unused parameter.
-- `next.config.ts` sets `eslint.ignoreDuringBuilds` — lint is a separate gate so pre-existing style debt cannot fail a deploy. Run `npm run lint` yourself.
+- `next build` does not lint (Next 16 removed build-time linting) — lint is a separate gate so pre-existing style debt cannot fail a deploy. Run `npm run lint` yourself.
+- OpenNext refuses to build a Next.js major more than two years past its release. When a deploy fails with "Next.js version … is not supported", upgrade Next; `--dangerouslyUseUnsupportedNextVersion` is only a stopgap (Next 15 hit this in December 2026).
 - `.github/workflows/ci.yml` runs lint + build on every non-main branch and **must never deploy**.
 - `.github/workflows/deploy.yml` deploys to Cloudflare on push to `main` only. It generates `wrangler.jsonc` from GitHub Secrets — the local `wrangler.jsonc` is gitignored and does not affect production.
 

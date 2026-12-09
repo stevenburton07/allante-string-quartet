@@ -1,10 +1,8 @@
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
-  // Lint is a separate gate (`npm run lint`), not a build gate. The repo had no
-  // ESLint config until now, so `next build` never linted; adding one would
-  // otherwise fail deploys on pre-existing cosmetic issues.
-  eslint: { ignoreDuringBuilds: true },
+  // Lint is a separate gate (`npm run lint`); since Next 16, `next build`
+  // no longer lints at all.
 
   async headers() {
     return [

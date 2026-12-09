@@ -1,11 +1,5 @@
-import { dirname } from 'path';
-import { fileURLToPath } from 'url';
-import { FlatCompat } from '@eslint/eslintrc';
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
-
-const compat = new FlatCompat({ baseDirectory: __dirname });
+import nextCoreWebVitals from 'eslint-config-next/core-web-vitals';
+import nextTypescript from 'eslint-config-next/typescript';
 
 const eslintConfig = [
   {
@@ -23,13 +17,17 @@ const eslintConfig = [
       'next-env.d.ts',
     ],
   },
-  ...compat.extends('next/core-web-vitals', 'next/typescript'),
+  ...nextCoreWebVitals,
+  ...nextTypescript,
   {
     rules: {
       // Raw apostrophes/quotes in JSX text render correctly in React. Enforcing
       // &apos;/&quot; would mean rewriting live customer-facing email copy for
       // no rendering benefit, so this stays off deliberately.
       'react/no-unescaped-entities': 'off',
+      // New in eslint-config-next 16 (React Compiler rules). Existing
+      // setState-in-effect spots work today; warn until they're refactored.
+      'react-hooks/set-state-in-effect': 'warn',
       // A leading _ marks a parameter that must exist to satisfy a signature
       // (route handlers, third-party callbacks) but is deliberately unused.
       '@typescript-eslint/no-unused-vars': [
