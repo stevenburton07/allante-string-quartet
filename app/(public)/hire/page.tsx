@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
+import Link from 'next/link';
 import HireQuoteForm from '@/components/forms/HireQuoteForm';
 import { buildFaqJsonLd } from '@/lib/structured-data';
 
@@ -288,7 +289,11 @@ export default function HirePage() {
               <div>
                 <h3 className="font-sans font-semibold text-primary mb-1">Plan the details</h3>
                 <p className="text-gray-700 text-sm">
-                  We'll work together on repertoire, timing, and logistics
+                  We'll work together on{' '}
+                  <Link href="/repertoire" className="text-secondary underline hover:text-primary">
+                    repertoire
+                  </Link>
+                  , timing, and logistics
                 </p>
               </div>
             </div>

@@ -14,6 +14,7 @@ const navItems = [
   { href: '/concerts', label: 'Concerts' },
   { href: '/sunset-series', label: 'Sunset Series' },
   { href: '/hire', label: 'Hire us' },
+  { href: '/repertoire', label: 'Repertoire' },
   { href: '/donate', label: 'Donate' },
   { href: '/contact', label: 'Contact' },
 ];

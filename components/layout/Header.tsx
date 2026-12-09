@@ -19,14 +19,14 @@ export default function Header() {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:block">
+          <nav className="hidden lg:block">
             <Navigation />
           </nav>
 
           {/* Mobile menu button */}
           <button
             type="button"
-            className="md:hidden inline-flex items-center justify-center p-2 rounded-md text-primary hover:bg-light-gray focus:outline-none focus:ring-2 focus:ring-inset focus:ring-primary"
+            className="lg:hidden inline-flex items-center justify-center p-2 rounded-md text-primary hover:bg-light-gray focus:outline-none focus:ring-2 focus:ring-inset focus:ring-primary"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label="Toggle menu"
           >
@@ -59,14 +59,14 @@ export default function Header() {
       {/* Mobile menu backdrop */}
       {mobileMenuOpen && (
         <div
-          className="fixed inset-0 z-10 md:hidden"
+          className="fixed inset-0 z-10 lg:hidden"
           onClick={() => setMobileMenuOpen(false)}
         />
       )}
 
       {/* Mobile menu */}
       {mobileMenuOpen && (
-        <div className="relative z-20 md:hidden bg-white border-t border-gray-200">
+        <div className="relative z-20 lg:hidden bg-white border-t border-gray-200">
           <nav className="px-4 pt-2 pb-3 space-y-1">
             <Navigation mobile onNavigate={() => setMobileMenuOpen(false)} />
           </nav>
