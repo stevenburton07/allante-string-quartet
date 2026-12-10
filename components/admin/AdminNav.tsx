@@ -22,6 +22,7 @@ export default function AdminNav() {
     { href: '/admin/newsletter', label: 'Newsletter' },
     { href: '/admin/concerts', label: 'Concerts' },
     { href: '/admin/sunset-series', label: 'Sunset Series' },
+    { href: '/admin/repertoire', label: 'Song List' },
   ];
 
   const isActive = (href: string) => {

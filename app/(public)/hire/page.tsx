@@ -91,6 +91,14 @@ export default function HirePage() {
           <p className="text-lg text-gray-700">
             After we receive your information, one of the musicians will meet with you directly to discuss all the details to make your event exactly what you envision.
           </p>
+          <div className="mt-8 text-center">
+            <Link
+              href="/hire/repertoire"
+              className="inline-block bg-secondary text-white px-6 py-3 rounded-lg font-semibold hover:opacity-90 transition-opacity"
+            >
+              Song List
+            </Link>
+          </div>
         </section>
 
         {/* Event Types */}
@@ -224,7 +232,7 @@ export default function HirePage() {
         </section>
 
         {/* Quote Request Form */}
-        <section className="mb-16 max-w-4xl mx-auto">
+        <section id="quote" className="mb-16 max-w-4xl mx-auto scroll-mt-24">
           <h2 className="text-3xl font-bold text-primary mb-8 text-center">
             Request a quote
           </h2>
@@ -290,7 +298,7 @@ export default function HirePage() {
                 <h3 className="font-sans font-semibold text-primary mb-1">Plan the details</h3>
                 <p className="text-gray-700 text-sm">
                   We'll work together on{' '}
-                  <Link href="/repertoire" className="text-secondary underline hover:text-primary">
+                  <Link href="/hire/repertoire" className="text-secondary underline hover:text-primary">
                     repertoire
                   </Link>
                   , timing, and logistics

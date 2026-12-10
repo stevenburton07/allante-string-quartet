@@ -14,7 +14,6 @@ const navItems = [
   { href: '/concerts', label: 'Concerts' },
   { href: '/sunset-series', label: 'Sunset Series' },
   { href: '/hire', label: 'Hire us' },
-  { href: '/repertoire', label: 'Repertoire' },
   { href: '/donate', label: 'Donate' },
   { href: '/contact', label: 'Contact' },
 ];
@@ -27,7 +26,8 @@ export default function Navigation({ mobile = false, onNavigate }: NavigationPro
     : 'px-3 py-2 rounded-md text-sm font-medium';
 
   const getClasses = (href: string) => {
-    const isActive = pathname === href;
+    // Sub-pages (e.g. /hire/repertoire) light up their parent menu item.
+    const isActive = pathname === href || (href !== '/' && !!pathname?.startsWith(`${href}/`));
     if (mobile) {
       return `${baseClasses} ${
         isActive

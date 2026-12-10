@@ -2,15 +2,27 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import RepertoireList from '@/components/repertoire/RepertoireList';
-import { classical, modern, sortPieces } from '@/lib/repertoire';
+import { createClient } from '@/lib/supabase/server';
+import { buildSections } from '@/lib/repertoire';
 
 export const metadata: Metadata = {
-  title: 'Repertoire | Wedding & Event Songs',
+  title: 'Wedding & Event Song List',
   description:
-    'Browse the Allante String Quartet repertoire: classical favorites and modern songs for weddings, ceremonies, and events in Utah. Custom arrangements available.',
+    'Browse the songs the Allante String Quartet plays for weddings, ceremonies, receptions, and events in Utah: classical favorites and modern songs. Custom arrangements available.',
 };
 
-export default function RepertoirePage() {
+// Edited in /admin/repertoire; changes should show on the next visit.
+export const dynamic = 'force-dynamic';
+
+export default async function SongListPage() {
+  const supabase = await createClient();
+  const [{ data: categories }, { data: pieces }] = await Promise.all([
+    supabase.from('repertoire_categories').select('id, name, sort_order'),
+    supabase.from('repertoire_pieces').select('id, category_id, title, artist, movements'),
+  ]);
+
+  const sections = buildSections(categories ?? [], pieces ?? []);
+
   return (
     <div>
       {/* Hero Section */}
@@ -27,16 +39,16 @@ export default function RepertoirePage() {
         </div>
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-4xl md:text-5xl font-bold mb-4 text-primary">Repertoire</h1>
+          <h1 className="text-4xl md:text-5xl font-bold mb-4 text-primary">Song List</h1>
           <p className="text-xl max-w-3xl mx-auto text-gray-900">
-            Classical favorites and modern songs for your event
+            Music for your wedding, reception, or event
           </p>
         </div>
       </section>
 
       <div className="py-16">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <RepertoireList classical={sortPieces(classical)} modern={sortPieces(modern)} />
+          <RepertoireList sections={sections} />
 
           {/* Custom requests */}
           <section className="mt-16 bg-light-gray rounded-lg p-8 text-center max-w-3xl mx-auto">
@@ -46,7 +58,7 @@ export default function RepertoirePage() {
               exist for strings. Tell us what you have in mind.
             </p>
             <Link
-              href="/hire"
+              href="/hire#quote"
               className="inline-block bg-secondary text-white px-6 py-3 rounded-lg font-semibold hover:opacity-90 transition-opacity"
             >
               Request a quote

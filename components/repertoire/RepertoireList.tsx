@@ -1,11 +1,10 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import type { RepertoirePiece } from '@/lib/repertoire';
+import type { RepertoirePiece, RepertoireSection } from '@/lib/repertoire';
 
 interface RepertoireListProps {
-  classical: RepertoirePiece[];
-  modern: RepertoirePiece[];
+  sections: RepertoireSection[];
 }
 
 function normalize(text: string): string {
@@ -15,7 +14,7 @@ function normalize(text: string): string {
 
 function matches(piece: RepertoirePiece, query: string): boolean {
   if (!query) return true;
-  const haystack = normalize([piece.title, piece.by ?? '', ...(piece.movements ?? [])].join(' '));
+  const haystack = normalize([piece.title, piece.artist ?? '', ...piece.movements].join(' '));
   return query
     .split(/\s+/)
     .filter(Boolean)
@@ -34,10 +33,10 @@ function PieceList({ title, pieces }: { title: string; pieces: RepertoirePiece[]
       ) : (
         <ul className="divide-y divide-gray-200 border-y border-gray-200">
           {pieces.map((piece) => (
-            <li key={`${piece.title}|${piece.by ?? ''}`} className="py-3">
+            <li key={piece.id} className="py-3">
               <p className="font-medium text-gray-900">{piece.title}</p>
-              {piece.by && <p className="text-sm text-secondary">{piece.by}</p>}
-              {piece.movements && (
+              {piece.artist && <p className="text-sm text-secondary">{piece.artist}</p>}
+              {piece.movements.length > 0 && (
                 <ul className="mt-1 text-sm text-gray-600 space-y-0.5">
                   {piece.movements.map((movement) => (
                     <li key={movement} className="pl-3 border-l-2 border-light-blue">
@@ -54,18 +53,24 @@ function PieceList({ title, pieces }: { title: string; pieces: RepertoirePiece[]
   );
 }
 
-export default function RepertoireList({ classical, modern }: RepertoireListProps) {
+export default function RepertoireList({ sections }: RepertoireListProps) {
   const [search, setSearch] = useState('');
   const query = normalize(search.trim());
 
-  const filteredClassical = useMemo(() => classical.filter((p) => matches(p, query)), [classical, query]);
-  const filteredModern = useMemo(() => modern.filter((p) => matches(p, query)), [modern, query]);
+  const filtered = useMemo(
+    () =>
+      sections.map((section) => ({
+        ...section,
+        pieces: section.pieces.filter((p) => matches(p, query)),
+      })),
+    [sections, query],
+  );
 
   return (
     <div>
       <div className="max-w-xl mx-auto mb-12">
         <label htmlFor="repertoire-search" className="sr-only">
-          Search the repertoire
+          Search the song list
         </label>
         <input
           id="repertoire-search"
@@ -78,8 +83,9 @@ export default function RepertoireList({ classical, modern }: RepertoireListProp
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-        <PieceList title="Classical" pieces={filteredClassical} />
-        <PieceList title="Modern" pieces={filteredModern} />
+        {filtered.map((section) => (
+          <PieceList key={section.category.id} title={section.category.name} pieces={section.pieces} />
+        ))}
       </div>
     </div>
   );

@@ -38,7 +38,7 @@ Node 24 (`engines: node >=22`). CI and deploy pin the same version.
 All API routes use Next.js Route Handlers. Pattern: validate with Zod, create Supabase server client, check auth for admin operations, return `NextResponse.json()`.
 
 - **Public**: `concerts/`, `contact/`, `donate/`, `hire/`, `newsletter/subscribe`, `sunset-series/checkout`
-- **Admin** (auth required): `admin/concerts/`, `admin/sunset-series/`, `admin/newsletter/`
+- **Admin** (auth required): `admin/concerts/`, `admin/sunset-series/`, `admin/newsletter/`, `admin/repertoire/`
 - **Webhooks**: `webhooks/stripe/` — handles `checkout.session.completed`, creates order + QR code + sends confirmation email
 
 ### Two event systems
@@ -55,7 +55,10 @@ Auth is therefore two layers, and both are required:
 
 Do not rely on middleware alone — Next.js has shipped repeated middleware-bypass advisories. Any new admin page that reads data server-side must call `requireAdmin()`.
 
-Admin sub-sections: concerts CRUD, sunset series CRUD, newsletter subscribers, orders/check-in per event.
+Admin sub-sections: concerts CRUD, sunset series CRUD, newsletter subscribers, orders/check-in per event, song list (repertoire).
+
+### Song list (repertoire)
+The gig song list at `/hire/repertoire` (deliberately not in the main menu; reached from a "Song List" button on Hire us; `/repertoire` redirects there in `next.config.ts`). It lists only gig music, not concert repertoire. Data lives in `repertoire_categories` (the headings, ordered by `sort_order`) and `repertoire_pieces` (title, optional `artist`, `movements` text[]), migration 015; the quartet edits both at `/admin/repertoire`. A heading with songs cannot be deleted (FK `ON DELETE RESTRICT`). Shared types, Zod schemas, sorting and the bulk-add parser are in `lib/repertoire.ts`.
 
 ### Two kinds of ticket code
 Each event carries two independent codes, and they are **not** interchangeable:
@@ -92,7 +95,7 @@ Stripe is initialized lazily — `lib/stripe.ts` exports `null` if `STRIPE_SECRE
 `lib/email.ts` exports `sendEmail()` which gracefully logs instead of sending when `RESEND_API_KEY` is not set. Templates are React Email components in `emails/`. Include `sendEmailWithRetry()` for reliability.
 
 ### Database migrations
-SQL files in `supabase/migrations/`, numbered sequentially (001–014). Run via `scripts/run-sql-migration.mjs` with direct Postgres connection. New migrations should continue the numbering sequence.
+SQL files in `supabase/migrations/`, numbered sequentially (001–015). Run via `scripts/run-sql-migration.mjs` with direct Postgres connection. New migrations should continue the numbering sequence.
 
 ### Image uploads
 Images go to Supabase Storage bucket `event-images`. Upload/delete handled via `app/api/upload-image/` and `app/api/delete-image/` routes. `lib/storage-helpers.ts` provides URL parsing and deletion utilities. New uploads are downscaled in the browser first (`lib/image-resize.ts`).

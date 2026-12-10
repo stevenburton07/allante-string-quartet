@@ -4,6 +4,13 @@ const nextConfig: NextConfig = {
   // Lint is a separate gate (`npm run lint`); since Next 16, `next build`
   // no longer lints at all.
 
+  async redirects() {
+    return [
+      // The song list moved under Hire us (2026-12); keep old links working.
+      { source: '/repertoire', destination: '/hire/repertoire', permanent: true },
+    ];
+  },
+
   async headers() {
     return [
       {
